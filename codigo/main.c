@@ -12,14 +12,15 @@ int main()
         return 1;
     }
 
-    int action;
+    int action = 1;
 
-    while (1)
+    while (action)
     {
         printf("\n============= MENU =============\n"
                "1- Adicionar chave\n"
                "2- Ver todas as chaves agrupadas\n"
                "3- Realizar Buscar\n"
+               "0- Sair\n"
                "================================\n");
         scanf("%d", &action);
 
@@ -31,15 +32,23 @@ int main()
             break;
         case 2:
             system("clear");
-            mostrar_no();
+            imprimir_arvore(raiz,0,true);
             break;
         case 3:
             system("clear");
-            buscar_no(raiz);
+            // buscar_no(raiz);
+            break;
+        case 0:
+            system("clear");
+            printf("PROGRAMA ENCERRADO!!");
+            action = 0;
             break;
         default:
-            printf("Opção inválida!");
+            system("clear");
+
+            while (getchar() != '\n');
+            printf("\nOpção inválida!\n");
         }
-        return 0;
     }
+    return 0;
 }

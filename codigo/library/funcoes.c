@@ -110,15 +110,15 @@ void imprimir_arvore(no *no_escolhido, int nivel, bool ultimo)
     if (no_escolhido == NULL)
         return;
 
-    // Identação de acordo com o nível
+    // identação de acordo com o nível
     for (int i = 0; i < nivel; i++)
         printf("    ");
 
-    // Conector visual
+    // conector visual
     if (nivel > 0)
         printf("%s", ultimo ? "└── " : "├── ");
 
-    // Imprime as chaves do nó atual
+    // imprime as chaves do nó atual
     printf("[");
 
     for (int i = 0; i < no_escolhido->n; i++)
@@ -131,7 +131,7 @@ void imprimir_arvore(no *no_escolhido, int nivel, bool ultimo)
 
     printf("]\n");
 
-    // Percorre os filhos
+    // percorre os filhos
     if (!no_escolhido->folha)
     {
         for (int i = 0; i <= no_escolhido->n; i++)
