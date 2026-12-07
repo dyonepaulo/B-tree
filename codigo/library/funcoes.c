@@ -62,8 +62,10 @@ int buscar_no(no nos)
             return nos.keys[i];
         }
 
-        if (valor < nos.keys[i]){
-            if(nos.folha == true){
+        if (valor < nos.keys[i])
+        {
+            if (nos.folha == true)
+            {
                 printf("Nenhuma chave encontrada!");
                 return -1;
             }
@@ -75,7 +77,7 @@ int buscar_no(no nos)
         printf("Nenhuma chave encontrada!");
         return -1;
     }
-    return buscar_no(*nos.filhos[ORDEM-1]);
+    return buscar_no(*nos.filhos[ORDEM - 1]);
 }
 
 no *split_child(no nos, int valor)
@@ -86,14 +88,14 @@ no *split_child(no nos, int valor)
     nova_raiz->folha = false;
     novo_filho->folha = true;
 
-    
-    int half = ORDEM/2;
+    int half = ORDEM / 2;
 
-    nova_raiz->keys[0] = nos.keys[half]; //isso ta errado, tem q ser a chave mediana e não a nova
-    nova_raiz->n = 1; //talvez esteja certo agr \\ acho q tem q fazer um vetor de tamanho ORDEM pra organizar e fazer split
+    nova_raiz->keys[0] = nos.keys[half]; // isso ta errado, tem q ser a chave mediana e não a nova
+    nova_raiz->n = 1;                    // talvez esteja certo agr \\ acho q tem q fazer um vetor de tamanho ORDEM pra organizar e fazer split
 
-    for(int i=half; i < ORDEM-1; i++){
-        novo_filho->keys[i-half] = nos.keys[i];
+    for (int i = half; i < ORDEM - 1; i++)
+    {
+        novo_filho->keys[i - half] = nos.keys[i];
         nos.keys[i] = 0;
     }
 
@@ -103,38 +105,38 @@ no *split_child(no nos, int valor)
     novo_filho->n = half;
 }
 
-char agrupar_keys(no *no_escolhido)
+void imprimir_arvore(no *no_escolhido, int nivel, bool ultimo)
 {
-    char keys_agrupadas[15] = "";
-    char virgula[3] = " ";
-    char key[3];
+    if (no_escolhido == NULL)
+        return;
+
+    // Identação de acordo com o nível
+    for (int i = 0; i < nivel; i++)
+        printf("    ");
+
+    // Conector visual
+    if (nivel > 0)
+        printf("%s", ultimo ? "└── " : "├── ");
+
+    // Imprime as chaves do nó atual
+    printf("[");
 
     for (int i = 0; i < no_escolhido->n; i++)
     {
-        sprintf(key, "%d", no_escolhido->keys[i]);
-        catstr(keys_agrupadas, virgula);
-        catstr(keys_agrupadas, key);
-    }
-    return keys_agrupadas;
-}
+        printf("%d", no_escolhido->keys[i]);
 
-void mostrar_nos(no *raiz)
-{
-
-    char folha[] = "└──";
-    char no[] = "├──";
-    char identacao[] = "│  ";
-
-    if (raiz->n == 0)
-    {
-        printf("Árvore vazia!");
-        return;
+        if (i < no_escolhido->n - 1)
+            printf(" | ");
     }
 
-    for (int i = 0; i < raiz->n; i++)
+    printf("]\n");
+
+    // Percorre os filhos
+    if (!no_escolhido->folha)
     {
-        printf("KEY:%d\n"
-               "│\n",
-               raiz->keys[i]);
+        for (int i = 0; i <= no_escolhido->n; i++)
+        {
+            imprimir_arvore(no_escolhido->filhos[i], nivel + 1, i == no_escolhido->n);
+        }
     }
 }

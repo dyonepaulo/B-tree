@@ -9,6 +9,7 @@ struct no
 {
     int keys[ORDEM - 1];
     no *filhos[ORDEM];
+    no *pai;
     int n;      // essa representa a quantidade de keys num nó
     bool folha; // esse ve se é folha ou n
 };
@@ -17,7 +18,7 @@ no *criar_no(void);
 
 void inserir_key(no *no);
 
-void mostrar_nos(no *raiz);
+void imprimir_arvore(no *no_escolhido, int nivel, bool ultimo);
 
 int buscar_no(no nos);
 
