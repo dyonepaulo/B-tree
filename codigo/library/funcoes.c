@@ -83,14 +83,24 @@ no *split_child(no nos, int valor)
     no *nova_raiz = criar_no();
     no *novo_filho = criar_no();
 
-    *nova_raiz->keys = valor;
+    nova_raiz->folha = false;
+    novo_filho->folha = true;
+
+    
     int half = ORDEM/2;
 
-    for(int i=half; ORDEM-1; i++){
-        novo_filho->keys[i] = nos.keys[i];
-        nos.keys[i] = 
+    nova_raiz->keys[0] = nos.keys[half]; //isso ta errado, tem q ser a chave mediana e não a nova
+    nova_raiz->n = 1; //talvez esteja certo agr \\ acho q tem q fazer um vetor de tamanho ORDEM pra organizar e fazer split
+
+    for(int i=half; i < ORDEM-1; i++){
+        novo_filho->keys[i-half] = nos.keys[i];
+        nos.keys[i] = 0;
     }
 
+    nova_raiz->filhos[0] = &nos;
+    nova_raiz->filhos[1] = novo_filho;
+    nos.n = half;
+    novo_filho->n = half;
 }
 
 char agrupar_keys(no *no_escolhido)
