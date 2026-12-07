@@ -1,0 +1,130 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "funcoes.h"
+
+no *criar_no(void)
+{
+    no *novo = malloc(sizeof(no));
+    if (novo == NULL)
+    {
+        printf("Erro de alocação!");
+        return NULL;
+    }
+
+    novo->n = 0;
+    novo->folha = true;
+
+    for (int i = 0; i < ORDEM; i++)
+    {
+        novo->filhos[i] = NULL;
+    }
+    return novo;
+}
+
+void inserir_key(no *nos)
+{
+    int valor;
+    printf("Dígite a chave que deseja adicionar:");
+    scanf("%d", &valor);
+
+    if (nos->n < ORDEM - 1)
+    { // verifica se o nó ta cheio
+
+        // buscar_no(*no, valor); // verificar se a chave já existe
+
+        int i = nos->n - 1;
+        while (i >= 0 && nos->keys[i] > valor)
+        { // organiza a chave dentro do nó
+            nos->keys[i + 1] = nos->keys[i];
+            i--;
+        }
+        nos->keys[i + 1] = valor;
+        nos->n++;
+    }
+    else
+    {
+        // split_child(no, valor);
+    }
+}
+
+int buscar_no(no nos)
+{
+    int valor;
+    printf("Digite a chave que deseja encontrar:");
+    scanf("%d", &valor);
+
+    for (int i = 0; i < ORDEM - 1; i++)
+    {
+        if (nos.keys[i] == valor)
+        {
+            printf("Chave encontrada!");
+            return nos.keys[i];
+        }
+
+        if (valor < nos.keys[i]){
+            if(nos.folha == true){
+                printf("Nenhuma chave encontrada!");
+                return -1;
+            }
+            return buscar_no(*nos.filhos[i]);
+        }
+    }
+    if (nos.folha == true)
+    {
+        printf("Nenhuma chave encontrada!");
+        return -1;
+    }
+    return buscar_no(*nos.filhos[ORDEM-1]);
+}
+
+no *split_child(no nos, int valor)
+{
+    no *nova_raiz = criar_no();
+    no *novo_filho = criar_no();
+
+    *nova_raiz->keys = valor;
+    int half = ORDEM/2;
+
+    for(int i=half; ORDEM-1; i++){
+        novo_filho->keys[i] = nos->keys[i];
+
+    }
+
+}
+
+char agrupar_keys(no *no_escolhido)
+{
+    char keys_agrupadas[15] = "";
+    char virgula[3] = " ";
+    char key[3];
+
+    for (int i = 0; i < no_escolhido->n; i++)
+    {
+        sprintf(key, "%d", no_escolhido->keys[i]);
+        catstr(keys_agrupadas, virgula);
+        catstr(keys_agrupadas, key);
+    }
+    return keys_agrupadas;
+}
+
+void mostrar_nos(no *raiz)
+{
+
+    char folha[] = "└──";
+    char no[] = "├──";
+    char identacao[] = "│  ";
+
+    if (raiz->n == 0)
+    {
+        printf("Árvore vazia!");
+        return;
+    }
+
+    for (int i = 0; i < raiz->n; i++)
+    {
+        printf("KEY:%d\n"
+               "│\n",
+               raiz->keys[i]);
+    }
+}

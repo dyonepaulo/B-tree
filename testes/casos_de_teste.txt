@@ -1,0 +1,10 @@
+1. Teste 1 – Inserção: Construir uma Árvore B de grau mínimo 2, inserindo os valores: 10, 20, 5,
+6, 12, 30, 7 e 17.
+
+2. Teste 2 – Busca: Realizar buscas pelos valores 6, 17 e 25, demonstrando os resultados.
+
+3. Teste 3 – Divisão de nós: Demonstrar uma inserção que provoque a divisão de um nó e a
+promoção da chave intermediária.
+
+4. Teste 4 – Integridade da árvore: Exibir a árvore após as inserções e verificar se os nós respeitam
+as propriedades de uma Árvore B de grau mínimo 2.
