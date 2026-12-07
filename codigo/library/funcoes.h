@@ -19,7 +19,7 @@ void inserir_key(no *no);
 
 void mostrar_nos(no *raiz);
 
-int buscar_no(no nos, int valor);
+int buscar_no(no nos);
 
 no *split_child(no nos, int valor);
 
