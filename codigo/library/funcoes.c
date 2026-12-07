@@ -87,8 +87,8 @@ no *split_child(no nos, int valor)
     int half = ORDEM/2;
 
     for(int i=half; ORDEM-1; i++){
-        novo_filho->keys[i] = nos->keys[i];
-
+        novo_filho->keys[i] = nos.keys[i];
+        nos.keys[i] = 
     }
 
 }
