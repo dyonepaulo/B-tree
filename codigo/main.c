@@ -5,7 +5,7 @@
 int main()
 {
 
-    no *raiz;
+    no *raiz = NULL;
     int action = 1;
 
     while (action)
@@ -14,7 +14,6 @@ int main()
                "1- Adicionar chave\n"
                "2- Ver todas as chaves agrupadas\n"
                "3- Realizar Buscar\n"
-               "4- Liberar árvore\n"
                "0- Sair\n"
                "================================\n");
         scanf("%d", &action);
@@ -33,7 +32,9 @@ int main()
                     ;
                 break;
             }
-            raiz = inserir_key(raiz, valor);
+            if(inserir_key(raiz, valor) != NULL){
+                raiz = inserir_key(raiz, valor);
+            }
             break;
         }
         case 2:
@@ -64,10 +65,6 @@ int main()
             }
 
             break;
-        }
-        case 4:
-        {
-            system("clear");
         }
         case 0:
             system("clear");
