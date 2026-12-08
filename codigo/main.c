@@ -32,9 +32,9 @@ int main()
                     ;
                 break;
             }
-            if(inserir_key(raiz, valor) != NULL){
-                raiz = inserir_key(raiz, valor);
-            }
+            no *novo = inserir_key(raiz, valor);
+            if (novo != NULL)
+                raiz = novo;
             break;
         }
         case 2:
