@@ -11,7 +11,7 @@ struct no
     no *filhos[ORDEM];
     no *pai;
     int n;      // essa representa a quantidade de keys num nó
-    bool folha; // esse ve se é folha ou n
+    bool folha; // esse ve se é folha ou não
 };
 
 no *criar_no(void);

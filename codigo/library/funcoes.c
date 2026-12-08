@@ -30,7 +30,7 @@ no *inserir_key(no *raiz, int valor)
         return NULL;
     }
     if(valor < 0){
-        printf("\n Número negativo nauuuuuuuuum!!! (˶˃⤙˂˶)\n");
+        printf("\n Número negativo nauuuuuuuuumm!!! (˶˃⤙ ˂˶)\n");
         return NULL;
     }
 
