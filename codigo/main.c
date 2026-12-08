@@ -52,7 +52,7 @@ int main()
                 while(getchar() != '\n');
                 break;
             }
-            buscar_no(*raiz, valor);
+            buscar_no(raiz, valor);
             break;
         }
         case 0:

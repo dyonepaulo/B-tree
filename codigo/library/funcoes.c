@@ -48,6 +48,7 @@ no *inserir_key(no *raiz, int valor){
         raiz = nova_raiz;
     }
     inserir_tem_espaco(raiz, valor);
+    return raiz;
 }
 
 void inserir_tem_espaco(no *raiz, int valor){
@@ -69,7 +70,7 @@ void inserir_tem_espaco(no *raiz, int valor){
     }
     i++;
 
-    if(raiz->filhos[i] == ORDEM - 1){
+    if(raiz->filhos[i]->n == ORDEM - 1){
         split_child(raiz, i);
 
         if(valor > raiz->keys[i]){
