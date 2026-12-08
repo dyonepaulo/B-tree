@@ -22,10 +22,13 @@ no *criar_no(void)
     return novo;
 }
 
-no *inserir_key(no *raiz, int valor){
-    if(raiz == NULL){
+no *inserir_key(no *raiz, int valor)
+{
+    if (raiz == NULL) //cria um no e coloca null em todos os filhos desse no
+    {
         raiz = criar_no();
-        if(raiz == NULL){
+        if (raiz == NULL)
+        {
             return NULL;
         }
         raiz->keys[0] = valor;
@@ -33,16 +36,17 @@ no *inserir_key(no *raiz, int valor){
 
         return raiz;
     }
-
-    if(raiz->n == ORDEM - 1){ //esse é caso a raiz esteja cheia
+    if (raiz->n == ORDEM - 1)
+    { // esse é caso a raiz esteja cheia
         no *nova_raiz = criar_no();
 
-        if(nova_raiz == NULL){
+        if (nova_raiz == NULL)
+        {
             return raiz;
         }
         nova_raiz->folha = false;
         nova_raiz->filhos[0] = raiz;
-        
+
         split_child(nova_raiz, 0);
 
         raiz = nova_raiz;
@@ -51,29 +55,35 @@ no *inserir_key(no *raiz, int valor){
     return raiz;
 }
 
-void inserir_tem_espaco(no *raiz, int valor){
+void inserir_tem_espaco(no *raiz, int valor)
+{
     int i = raiz->n - 1;
 
-    if(raiz->folha){
-        while(i >= 0 && valor < raiz->keys[i]){
-            raiz->keys[i+1] = raiz->keys[i];
+    if (raiz->folha)
+    {
+        while (i >= 0 && valor < raiz->keys[i])
+        {
+            raiz->keys[i + 1] = raiz->keys[i];
             i--;
         }
-        raiz->keys[i+1] = valor;
+        raiz->keys[i + 1] = valor;
         raiz->n++;
 
         return;
     }
 
-    while(i >= 0 && valor < raiz->keys[i]){
+    while (i >= 0 && valor < raiz->keys[i])
+    {
         i--;
     }
     i++;
 
-    if(raiz->filhos[i]->n == ORDEM - 1){
+    if (raiz->filhos[i]->n == ORDEM - 1)
+    {
         split_child(raiz, i);
 
-        if(valor > raiz->keys[i]){
+        if (valor > raiz->keys[i])
+        {
             i++;
         }
     }
@@ -85,21 +95,25 @@ int buscar_no(no *nos, int valor)
     // int valor; //mover isso pra chamada da função
     // printf("Digite a chave que deseja encontrar:");
     // scanf("%d", &valor);
-    if(nos == NULL){
+    if (nos == NULL)
+    {
         return -1;
     }
 
     int i = 0;
-    while(i < nos->n && valor > nos->keys[i]){
+    while (i < nos->n && valor > nos->keys[i])
+    {
         i++;
     }
-    
-    if(i < nos->n && valor == nos->keys[i]){
+
+    if (i < nos->n && valor == nos->keys[i])
+    {
         printf("Chave encontrada!");
         return nos->keys[i];
     }
 
-    if(nos->folha){
+    if (nos->folha)
+    {
         printf("Nenhuma chave encontrada!");
         return -1;
     }
@@ -109,28 +123,32 @@ int buscar_no(no *nos, int valor)
 
 bool split_child(no *pai, int indice)
 {
-    if(pai == NULL || pai->n >= ORDEM-1 || indice < 0 || indice > pai->n){
+    if (pai == NULL || pai->n >= ORDEM - 1 || indice < 0 || indice > pai->n)
+    {
         return false;
     }
 
     no *cheio = pai->filhos[indice];
 
-    if(cheio == NULL || cheio->n != ORDEM - 1){
+    if (cheio == NULL || cheio->n != ORDEM - 1)
+    {
         return false;
     }
 
     no *novo = criar_no();
 
-    if(novo == NULL){
+    if (novo == NULL)
+    {
         return false;
     }
 
     novo->folha = cheio->folha;
     novo->n = 1;
 
-    novo->keys[0] = cheio->keys[ORDEM - 2]; //copia a maior chave pro novo nó
+    novo->keys[0] = cheio->keys[ORDEM - 2]; // copia a maior chave pro novo nó
 
-    if(!cheio->folha){  //reorganiza os ponteiros pros filhos caso não seja umam folha
+    if (!cheio->folha)
+    { // reorganiza os ponteiros pros filhos caso não seja umam folha
         novo->filhos[0] = cheio->filhos[2];
         novo->filhos[1] = cheio->filhos[3];
         cheio->filhos[2] = NULL;
@@ -141,14 +159,16 @@ bool split_child(no *pai, int indice)
 
     cheio->n = 1;
 
-    for(int i = pai->n; i > indice; i--){ //reordena os ponteiros pros filhos do no pai
-        pai->filhos[i+1] = pai->filhos[i];
+    for (int i = pai->n; i > indice; i--)
+    { // reordena os ponteiros pros filhos do no pai
+        pai->filhos[i + 1] = pai->filhos[i];
     }
 
-    pai->filhos[indice+1] = novo;
+    pai->filhos[indice + 1] = novo;
 
-    for(int i = pai->n - 1; i >= indice; i--){ //abre espaço no pai pra receber a chave promovida
-        pai->keys[i+1] = pai->keys[i];
+    for (int i = pai->n - 1; i >= indice; i--)
+    { // abre espaço no pai pra receber a chave promovida
+        pai->keys[i + 1] = pai->keys[i];
     }
 
     pai->keys[indice] = chave_meio;
@@ -159,8 +179,11 @@ bool split_child(no *pai, int indice)
 
 void imprimir_arvore(no *no_escolhido, int nivel, bool ultimo)
 {
-    if (no_escolhido == NULL)
+    if (no_escolhido->n == 0)
+    {
+        printf("Arvore vazia!!\n");
         return;
+    }
 
     // identação de acordo com o nível
     for (int i = 0; i < nivel; i++)

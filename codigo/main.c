@@ -5,13 +5,7 @@
 int main()
 {
 
-    no *raiz = malloc(sizeof(no));
-    if (raiz == NULL)
-    {
-        printf("Erro de alocação!");
-        return 1;
-    }
-
+    no *raiz;
     int action = 1;
 
     while (action)
@@ -57,7 +51,7 @@ int main()
         }
         case 0:
             system("clear");
-            printf("PROGRAMA ENCERRADO!!");
+            printf("\nPROGRAMA ENCERRADO!!\n");
             action = 0;
             break;
         default:
