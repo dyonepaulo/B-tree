@@ -14,40 +14,60 @@ int main()
                "1- Adicionar chave\n"
                "2- Ver todas as chaves agrupadas\n"
                "3- Realizar Buscar\n"
+               "4- Liberar árvore\n"
                "0- Sair\n"
                "================================\n");
         scanf("%d", &action);
 
         switch (action)
         {
-        case 1:{
+        case 1:
+        {
             system("clear");
             int valor;
             printf("Digite a chave que deseja adicionar:");
-            if(scanf("%d", &valor)!=1){
-                printf("Entrada inválida! Digite apenas números.\n");
-                while(getchar() != '\n');
+            if (scanf("%d", &valor) != 1)
+            {
+                printf("\nEntrada inválida! Digite apenas números.\n");
+                while (getchar() != '\n')
+                    ;
                 break;
             }
             raiz = inserir_key(raiz, valor);
             break;
         }
-        case 2:{
+        case 2:
+        {
             system("clear");
-            imprimir_arvore(raiz,0,true);
+            imprimir_arvore(raiz, 0, true);
             break;
         }
-        case 3:{
+        case 3:
+        {
             system("clear");
             int valor;
             printf("Digite a chave que deseja encontrar:");
-            if(scanf("%d", &valor)!=1){
-                printf("Entrada inválida! Digite apenas números.\n");
-                while(getchar() != '\n');
+            if (scanf("%d", &valor) != 1)
+            {
+                printf("\nEntrada inválida! Digite apenas números.\n");
+                while (getchar() != '\n')
+                    ;
                 break;
             }
-            buscar_no(raiz, valor);
+            if (buscar_no(raiz, valor) == 0)
+            {
+                printf("Chave encontrada!\n");
+            }
+            if (buscar_no(raiz, valor) == -1)
+            {
+                printf("Nenhuma chave encontrada!\n");
+            }
+
             break;
+        }
+        case 4:
+        {
+            system("clear");
         }
         case 0:
             system("clear");
@@ -57,7 +77,8 @@ int main()
         default:
             system("clear");
 
-            while (getchar() != '\n');
+            while (getchar() != '\n')
+                ;
             printf("\nOpção inválida!\n");
         }
     }

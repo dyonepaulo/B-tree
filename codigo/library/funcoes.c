@@ -24,6 +24,16 @@ no *criar_no(void)
 
 no *inserir_key(no *raiz, int valor)
 {
+    if(raiz != NULL && buscar_no(raiz, valor) == 0){
+        system("clear");
+        printf("Essa chave já existe!");
+        return NULL;
+    }
+    if(valor < 0){
+        printf("\n Número negativo nauuuuuuuuum!!! (˶˃⤙˂˶)\n");
+        return NULL;
+    }
+
     if (raiz == NULL) //cria um no e coloca null em todos os filhos desse no
     {
         raiz = criar_no();
@@ -92,13 +102,11 @@ void inserir_tem_espaco(no *raiz, int valor)
 
 int buscar_no(no *nos, int valor)
 {
-    // int valor; //mover isso pra chamada da função
-    // printf("Digite a chave que deseja encontrar:");
-    // scanf("%d", &valor);
     if (nos == NULL)
     {
-        return -1;
+        return -2;
     }
+
 
     int i = 0;
     while (i < nos->n && valor > nos->keys[i])
@@ -108,13 +116,11 @@ int buscar_no(no *nos, int valor)
 
     if (i < nos->n && valor == nos->keys[i])
     {
-        printf("Chave encontrada!");
-        return nos->keys[i];
+        return 0;
     }
 
     if (nos->folha)
     {
-        printf("Nenhuma chave encontrada!");
         return -1;
     }
 
@@ -179,21 +185,18 @@ bool split_child(no *pai, int indice)
 
 void imprimir_arvore(no *no_escolhido, int nivel, bool ultimo)
 {
-    if (no_escolhido->n == 0)
+    if (no_escolhido == NULL)
     {
         printf("Arvore vazia!!\n");
         return;
     }
 
-    // identação de acordo com o nível
     for (int i = 0; i < nivel; i++)
         printf("    ");
 
-    // conector visual
     if (nivel > 0)
         printf("%s", ultimo ? "└── " : "├── ");
 
-    // imprime as chaves do nó atual
     printf("[");
 
     for (int i = 0; i < no_escolhido->n; i++)
@@ -206,7 +209,6 @@ void imprimir_arvore(no *no_escolhido, int nivel, bool ultimo)
 
     printf("]\n");
 
-    // percorre os filhos
     if (!no_escolhido->folha)
     {
         for (int i = 0; i <= no_escolhido->n; i++)
