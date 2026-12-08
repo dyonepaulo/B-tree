@@ -1,7 +1,7 @@
 #include <stdbool.h>
 #ifndef FUNÇÕES_H
 #define FUNÇÕES_H
-#define ORDEM 5
+#define ORDEM 4
 
 typedef struct no no;
 
@@ -16,12 +16,14 @@ struct no
 
 no *criar_no(void);
 
-void inserir_key(no *no);
+no *inserir_key(no *no, int valor);
+
+void inserir_tem_espaco(no *raiz, int valor);
 
 void imprimir_arvore(no *no_escolhido, int nivel, bool ultimo);
 
-int buscar_no(no nos);
+int buscar_no(no *nos, int valor);
 
-no *split_child(no nos, int valor);
+bool split_child(no *nos, int indice);
 
 #endif

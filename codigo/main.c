@@ -26,18 +26,35 @@ int main()
 
         switch (action)
         {
-        case 1:
+        case 1:{
             system("clear");
-            inserir_key(raiz);
+            int valor;
+            printf("Digite a chave que deseja adicionar:");
+            if(scanf("%d", &valor)!=1){
+                printf("Entrada inválida! Digite apenas números.\n");
+                while(getchar() != '\n');
+                break;
+            }
+            raiz = inserir_key(raiz, valor);
             break;
-        case 2:
+        }
+        case 2:{
             system("clear");
             imprimir_arvore(raiz,0,true);
             break;
-        case 3:
+        }
+        case 3:{
             system("clear");
-            // buscar_no(raiz);
+            int valor;
+            printf("Digite a chave que deseja encontrar:");
+            if(scanf("%d", &valor)!=1){
+                printf("Entrada inválida! Digite apenas números.\n");
+                while(getchar() != '\n');
+                break;
+            }
+            buscar_no(*raiz, valor);
             break;
+        }
         case 0:
             system("clear");
             printf("PROGRAMA ENCERRADO!!");
