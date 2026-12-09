@@ -34,7 +34,7 @@ no *inserir_key(no *raiz, int valor)
         return NULL;
     }
 
-    if (raiz == NULL) //cria um no e coloca null em todos os filhos desse no
+    if (raiz == NULL) 
     {
         raiz = criar_no();
         if (raiz == NULL)
@@ -47,7 +47,7 @@ no *inserir_key(no *raiz, int valor)
         return raiz;
     }
     if (raiz->n == ORDEM - 1)
-    { // esse é caso a raiz esteja cheia
+    { 
         no *nova_raiz = criar_no();
 
         if (nova_raiz == NULL)
@@ -151,10 +151,10 @@ bool split_child(no *pai, int indice)
     novo->folha = cheio->folha;
     novo->n = 1;
 
-    novo->keys[0] = cheio->keys[ORDEM - 2]; // copia a maior chave pro novo nó
+    novo->keys[0] = cheio->keys[ORDEM - 2];
 
     if (!cheio->folha)
-    { // reorganiza os ponteiros pros filhos caso não seja umam folha
+    {
         novo->filhos[0] = cheio->filhos[2];
         novo->filhos[1] = cheio->filhos[3];
         cheio->filhos[2] = NULL;
@@ -166,14 +166,14 @@ bool split_child(no *pai, int indice)
     cheio->n = 1;
 
     for (int i = pai->n; i > indice; i--)
-    { // reordena os ponteiros pros filhos do no pai
+    {
         pai->filhos[i + 1] = pai->filhos[i];
     }
 
     pai->filhos[indice + 1] = novo;
 
     for (int i = pai->n - 1; i >= indice; i--)
-    { // abre espaço no pai pra receber a chave promovida
+    { 
         pai->keys[i + 1] = pai->keys[i];
     }
 
