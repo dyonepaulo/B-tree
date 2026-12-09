@@ -26,4 +26,6 @@ int buscar_no(no *nos, int valor);
 
 bool split_child(no *nos, int indice);
 
+void liberar_arvore(no *raiz);
+
 #endif

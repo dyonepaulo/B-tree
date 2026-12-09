@@ -217,3 +217,19 @@ void imprimir_arvore(no *no_escolhido, int nivel, bool ultimo)
         }
     }
 }
+
+void liberar_arvore(no *raiz)
+{
+    if (raiz == NULL)
+        return;
+
+    if (!raiz->folha)
+    {
+        for (int i = 0; i <= raiz->n; i++)
+        {
+            liberar_arvore(raiz->filhos[i]);
+        }
+    }
+
+    free(raiz);
+}

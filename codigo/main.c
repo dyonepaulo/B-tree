@@ -46,7 +46,8 @@ int main()
         case 3:
         {
             system("clear");
-            if (raiz == NULL){
+            if (raiz == NULL)
+            {
                 printf("Árvore vazia!!\n");
                 break;
             }
@@ -83,5 +84,7 @@ int main()
             printf("\nOpção inválida!\n");
         }
     }
+    liberar_arvore(raiz);
+    raiz = NULL;
     return 0;
 }
