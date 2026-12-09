@@ -46,7 +46,10 @@ int main()
         case 3:
         {
             system("clear");
-            if (raiz == NULL) printf("Arvore vazia!!");
+            if (raiz == NULL){
+                printf("Árvore vazia!!\n");
+                break;
+            }
             int valor;
             printf("Digite a chave que deseja encontrar:");
             if (scanf("%d", &valor) != 1)
